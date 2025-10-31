@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PDF Citation Highlighter
+
+A React application built with Next.js that displays a PDF document and highlights specific text sections when corresponding citations are clicked.
+
+## Features
+
+- **PDF Display**: Renders PDF documents using `react-pdf` and `pdfjs-dist`
+- **Interactive Citations**: Click on citation badges to highlight corresponding text in the PDF
+- **Text-Based Highlighting**: Uses PDF.js to search and locate text dynamically
+- **Responsive UI**: Modern, clean interface using Tailwind CSS v4
+- **TypeScript**: Fully typed for better developer experience
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **UI Library**: React 19
+- **Styling**: Tailwind CSS v4
+- **PDF Rendering**: react-pdf v10, pdfjs-dist v5
+- **Language**: TypeScript
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- npm
+
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/
+    Components/
+      PdfHighlighter.tsx  # Main component with PDF viewer and highlighting logic
+    page.tsx               # Root page component
+    layout.tsx             # Root layout
+    globals.css            # Global styles with Tailwind
+  public/
+    Report.pdf            # Sample PDF document
+```
 
-## Learn More
+## How It Works
 
-To learn more about Next.js, take a look at the following resources:
+The application uses PDF.js to:
+1. Load and render PDF pages
+2. Extract text content from each page
+3. Search for matching text strings when citations are clicked
+4. Calculate precise coordinates for highlighting
+5. Render yellow highlight overlays on the corresponding PDF text
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Highlights
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **No DOM Manipulation**: All highlighting is done through React state and CSS
+- **Dynamic Text Search**: Locates text positions programmatically from PDF content
+- **Client-Side Rendering**: Uses Next.js dynamic imports to handle react-pdf client-side requirements
+- **Type-Safe**: Full TypeScript implementation
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+MIT
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
